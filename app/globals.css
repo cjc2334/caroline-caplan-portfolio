@@ -59,7 +59,7 @@ button {
   color: #000;
   font-family: var(--heading);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
   white-space: nowrap;
   transition: background 0.2s, color 0.2s;
 }
@@ -119,8 +119,8 @@ button {
   line-height: 26px;
 }
 .headshot {
-  width: 18%;
-  min-width: 120px;
+  width: 24%;
+  min-width: 150px;
   margin: 14px auto 0;
 }
 .splash-buttons {
