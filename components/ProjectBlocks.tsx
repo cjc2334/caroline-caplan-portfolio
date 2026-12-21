@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { Block } from "@/content/site";
 import Lightbox from "./Lightbox";
+import { withBase } from "@/lib/withBase";
 
 export default function ProjectBlocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -38,7 +39,7 @@ export default function ProjectBlocks({ blocks }: { blocks: Block[] }) {
                     style={{ width: `${(b.size ?? 1) * 100}%` }}
                     onClick={open}
                   >
-                    <Image src={img.src} alt={img.alt} width={img.width} height={img.height} />
+                    <Image src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} />
                   </button>
                 )}
               />
@@ -62,7 +63,7 @@ export default function ProjectBlocks({ blocks }: { blocks: Block[] }) {
                       onClick={open}
                     >
                       <Image
-                        src={img.src}
+                        src={withBase(img.src)}
                         alt={img.alt}
                         width={img.width}
                         height={img.height}

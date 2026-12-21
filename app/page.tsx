@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
+import { withBase } from "@/lib/withBase";
 import SocialIcons from "@/components/SocialIcons";
 
 // The home page and /about are the same centered "splash" page,
@@ -13,7 +14,7 @@ export default function AboutPage() {
         <p className="splash-text">{site.bio}</p>
         <Image
           className="headshot"
-          src={site.headshot}
+          src={withBase(site.headshot)}
           alt={`Portrait of ${site.name}`}
           width={800}
           height={800}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { Img } from "@/content/site";
+import { withBase } from "@/lib/withBase";
 
 /**
  * Renders its images and opens a full-screen viewer when one is clicked.
@@ -73,7 +74,7 @@ export default function Lightbox({
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={images[index].src}
+            src={withBase(images[index].src)}
             alt={images[index].alt}
             onClick={(e) => e.stopPropagation()}
           />
