@@ -11,7 +11,7 @@ export const site = {
   resume:
     "https://drive.google.com/file/d/1dz-xC-5Vc3oChFmveBOOp5pnBxMUThij/view?usp=sharing",
   headshot: "/images/headshot.jpg",
-  bio: "Caroline Caplan is an Urban Planning graduate student at Columbia University. Caroline's interests include community building, pedestrian safety, third spaces, and improving communities through better use of public spaces.",
+  bio: "Caroline Caplan is an Urban Planning graduate student at Columbia University. Caroline is interested in how streets and public spaces can become safer places that build community.",
 };
 
 export type Img = { src: string; alt: string; width: number; height: number };
@@ -45,7 +45,7 @@ export const projects: Project[] = [
     title: "Where Should Open Streets be Prioritized?",
     description:
       "A multi-criteria decision analysis in ArcGIS Pro to rank Brooklyn neighborhoods for future Open Streets; final report designed in Illustrator and InDesign",
-    cover: "/images/cover-open-streets.jpg",
+    cover: "/images/rally.png",
     blocks: [
       {
         type: "button",
