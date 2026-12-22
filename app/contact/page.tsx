@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (
-    <SidebarLayout>
+    <SidebarLayout backToTop={false}>
       <article className="page">
         <header className="page-header">
           <h1 className="page-title-text">CONTACT</h1>

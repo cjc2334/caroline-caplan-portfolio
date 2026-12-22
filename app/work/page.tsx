@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "My Work" };
 
 export default function WorkPage() {
   return (
-    <SidebarLayout>
+    <SidebarLayout backToTop={false}>
       <section className="project-covers">
         {projects.map((p) => (
           <Link key={p.slug} href={`/${p.slug}`} className="project-cover">
