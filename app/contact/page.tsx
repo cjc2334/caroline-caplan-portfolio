@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SidebarLayout from "@/components/SidebarLayout";
 import SocialIcons from "@/components/SocialIcons";
-import ContactForm from "@/components/ContactForm";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Contact" };
 
@@ -14,7 +14,9 @@ export default function ContactPage() {
         </header>
         <div className="modules">
           <SocialIcons />
-          <ContactForm />
+          <a className="contact-email" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
         </div>
       </article>
     </SidebarLayout>

@@ -19,8 +19,20 @@ export type Img = { src: string; alt: string; width: number; height: number };
 export type Block =
   | { type: "button"; label: string; href: string }
   | { type: "text"; text: string }
-  /** `size` is the share of the content column the image fills, e.g. 0.5 = half */
-  | { type: "image"; image: Img; size?: number }
+  /**
+   * Shown in a matching 3:2 frame; clicking opens the whole image.
+   * `size` is the share of the content column the frame fills, e.g. 0.5 = half.
+   * `fit: "contain"` shows all of the image instead of filling the frame.
+   * `position` picks which part shows when cropped, e.g. "50% 90%" = near the bottom.
+   */
+  | {
+      type: "image";
+      image: Img;
+      size?: number;
+      fit?: "cover" | "contain";
+      position?: string;
+      credit?: { text: string; source: string; href: string };
+    }
   | { type: "gallery"; images: Img[] };
 
 export type Project = {
@@ -31,21 +43,13 @@ export type Project = {
   blocks: Block[];
 };
 
-const reportPage = (n: number): Img => ({
-  src: `/images/open-streets/page-${String(n).padStart(2, "0")}.jpg`,
-  alt: `Open Streets report, page ${n}`,
-  // the cover is a single page, the rest are two-page spreads
-  width: n === 1 ? 1483 : 2400,
-  height: n === 1 ? 1146 : 927,
-});
-
 export const projects: Project[] = [
   {
     slug: "where-should-open-streets-be-prioritized",
     title: "Where Should Open Streets be Prioritized?",
     description:
       "A multi-criteria decision analysis in ArcGIS Pro to rank Brooklyn neighborhoods for future Open Streets; final report designed in Illustrator and InDesign",
-    cover: "/images/rally.png",
+    cover: "/images/cover-open-streets-road.png",
     blocks: [
       {
         type: "button",
@@ -53,8 +57,18 @@ export const projects: Project[] = [
         href: "https://drive.google.com/file/d/1M7QzM6fDI9iR8Eu-kwyI-SViTqbnHs3X/view?usp=drive_link",
       },
       {
-        type: "gallery",
-        images: Array.from({ length: 12 }, (_, i) => reportPage(i + 1)),
+        type: "image",
+        size: 0.6,
+        image: {
+          src: "/images/bedstuy-map.webp",
+          alt: "Map of western Bedford-Stuyvesant with a close-up of land use between Nostrand and Tompkins Avenues, showing the streets recommended as future Open Streets",
+          width: 2400,
+          height: 1600,
+        },
+      },
+      {
+        type: "text",
+        text: "This analysis found that Bed-Stuy and surrounding neighborhoods would be well suited for future Open Streets, based on various factors such as air quality, bike access, and pedestrian & cyclist injuries.",
       },
     ],
   },
@@ -72,12 +86,13 @@ export const projects: Project[] = [
       },
       {
         type: "image",
-        size: 0.5,
+        size: 0.6,
+        position: "50% 93%",
         image: {
-          src: "/images/same-ification.png",
-          alt: "Chart from The Same-ification of NYC analysis",
-          width: 968,
-          height: 628,
+          src: "/images/IMG_7517.jpg",
+          alt: "Closed Blank Street coffee shop covered in graffiti",
+          width: 1400,
+          height: 2009,
         },
       },
       {
@@ -100,17 +115,22 @@ export const projects: Project[] = [
       },
       {
         type: "image",
-        size: 0.34,
+        size: 0.6,
         image: {
-          src: "/images/hostile-architecture.png",
-          alt: "Hostile Architecture & Public Spaces paper",
-          width: 1650,
-          height: 1275,
+          src: "/images/archivalimage.jpg",
+          alt: "Archival black-and-white photo of people sitting and standing on an elevated train platform in Sunnyside, Queens",
+          width: 2400,
+          height: 1592,
+        },
+        credit: {
+          text: "M. H. Hubacher, People waiting for an IRT subway train, 1954.",
+          source: "The New York Public Library",
+          href: "https://digitalcollections.nypl.org/items/1f465670-7c2d-0133-4d1e-00505686a51c",
         },
       },
       {
         type: "text",
-        text: "Using a theoretical planning lens, I assess the MTA's definition of efficiency and how efficiency has been prioritized over community, making public spaces only accessible to certain parts of the city's population",
+        text: "Using a theoretical planning lens, I assessed the MTA's definition of efficiency and how prioritizing it over community has made public spaces accessible only to certain groups of New Yorkers.",
       },
     ],
   },

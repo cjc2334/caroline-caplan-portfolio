@@ -3,8 +3,8 @@
   --bg: #f5eff7;
   --ink: #222222;
   --nav: #575757;
-  --muted: #999999;
-  --text: #7e7d7d;
+  --muted: #777777;
+  --text: #636262;
   --border: #737373;
   --heading: var(--font-heading), "Helvetica Neue", Arial, sans-serif;
   --body: var(--font-body), "Helvetica Neue", Arial, sans-serif;
@@ -90,6 +90,19 @@ button {
 }
 .social a:hover .icon {
   opacity: 0.6;
+}
+/* larger icons on the contact page */
+.modules .social .icon {
+  width: 45px;
+  height: 36px;
+}
+.contact-email {
+  margin-top: -16px; /* sit close under the icons */
+  color: var(--text);
+  font-size: 18px;
+}
+.contact-email:hover {
+  color: var(--ink);
 }
 
 /* ── Splash / About page ────────────────────────────────────── */
@@ -307,20 +320,42 @@ button {
 .zoomable img {
   width: 100%;
 }
+/* matching frame for project images, like the borders on the work page covers */
+.framed {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 2px solid #3f3b3a;
+  background: #fff;
+}
+.framed img {
+  height: 100%;
+  object-fit: cover;
+}
+.framed.contain img {
+  object-fit: contain;
+}
+.image-credit {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+.image-credit a {
+  text-decoration: underline;
+}
 
 .gallery {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-}
-.gallery::after {
-  /* stops the last row from stretching */
-  content: "";
-  flex-grow: 999;
+  max-width: 800px; /* lower this to make the images smaller */
 }
 .gallery-item img {
   width: 100%;
   height: auto;
+  aspect-ratio: 2400 / 927; /* shape of the two-page spreads */
+  object-fit: contain; /* fit the whole page in, never crop */
 }
 
 /* ── Lightbox (white, like the original) ────────────────────── */
@@ -485,6 +520,9 @@ button {
 
 /* ── Phone ──────────────────────────────────────────────────── */
 @media (max-width: 540px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
   .project-covers {
     grid-template-columns: 1fr;
   }

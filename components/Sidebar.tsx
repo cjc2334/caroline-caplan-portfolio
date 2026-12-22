@@ -17,7 +17,7 @@ export default function Sidebar() {
   return (
     <aside className={`sidebar${open ? " is-open" : ""}`}>
       <header className="sidebar-header">
-        <Link href="/work" className="logo">
+        <Link href="/about" className="logo">
           {site.name}
         </Link>
         <button

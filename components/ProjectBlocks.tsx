@@ -28,38 +28,15 @@ export default function ProjectBlocks({ blocks }: { blocks: Block[] }) {
 
           case "image":
             return (
-              <Lightbox
-                key={i}
-                className="module image"
-                images={[b.image]}
-                renderItem={(img, open) => (
-                  <button
-                    key={img.src}
-                    className="zoomable"
-                    style={{ width: `${(b.size ?? 1) * 100}%` }}
-                    onClick={open}
-                  >
-                    <Image src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} />
-                  </button>
-                )}
-              />
-            );
-
-          case "gallery":
-            return (
-              // A justified grid: each image grows in proportion to its
-              // aspect ratio, so every row lines up edge to edge.
-              <Lightbox
-                key={i}
-                className="module gallery"
-                images={b.images}
-                renderItem={(img, open) => {
-                  const ratio = img.width / img.height;
-                  return (
+              <div key={i} className="module">
+                <Lightbox
+                  className="module image"
+                  images={[b.image]}
+                  renderItem={(img, open) => (
                     <button
                       key={img.src}
-                      className="zoomable gallery-item"
-                      style={{ flexGrow: ratio, flexBasis: `${ratio * 220}px` }}
+                      className={`zoomable framed ${b.fit ?? "cover"}`}
+                      style={{ width: `${(b.size ?? 1) * 100}%` }}
                       onClick={open}
                     >
                       <Image
@@ -67,11 +44,41 @@ export default function ProjectBlocks({ blocks }: { blocks: Block[] }) {
                         alt={img.alt}
                         width={img.width}
                         height={img.height}
-                        loading="lazy"
+                        style={{ objectPosition: b.position }}
                       />
                     </button>
-                  );
-                }}
+                  )}
+                />
+                {b.credit && (
+                  <p className="image-credit">
+                    {b.credit.text}{" "}
+                    <a href={b.credit.href} target="_blank" rel="noopener noreferrer">
+                      {b.credit.source}
+                    </a>
+                  </p>
+                )}
+              </div>
+            );
+
+          case "gallery":
+            return (
+              // An even grid: every image gets the same size box
+              // (see .gallery in globals.css).
+              <Lightbox
+                key={i}
+                className="module gallery"
+                images={b.images}
+                renderItem={(img, open) => (
+                  <button key={img.src} className="zoomable gallery-item" onClick={open}>
+                    <Image
+                      src={withBase(img.src)}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      loading="lazy"
+                    />
+                  </button>
+                )}
               />
             );
         }
